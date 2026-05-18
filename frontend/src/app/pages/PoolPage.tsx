@@ -328,7 +328,7 @@ export default function PoolPage() {
       )}
 
       {/* ─── Stars field ─── */}
-      <div ref={containerRef} className="absolute inset-0 z-20">
+      <div ref={containerRef} className="absolute inset-0 z-20 pointer-events-none">
         <AnimatePresence>
           {stars.map((star, i) => {
             if (selectedId === star.id) return null;
@@ -350,7 +350,7 @@ export default function PoolPage() {
                 }}
                 exit={{ opacity: 0, scale: 0, y: -60, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } }}
                 transition={{ delay: i * 0.025, type: "spring", stiffness: 280, damping: 26 }}
-                className={cn("absolute flex flex-col items-center group", vis ? "cursor-pointer" : "cursor-default")}
+                className={cn("absolute flex flex-col items-center group pointer-events-auto", vis ? "cursor-pointer" : "cursor-default")}
                 style={{ left: `${star.x}%`, top: `${star.y}%` }}
                 onClick={() => { if (vis) setSelectedId(star.id); }}
               >
