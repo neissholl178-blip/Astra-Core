@@ -1,0 +1,7 @@
+node_modules/
+backend/venv/
+backend/astra_core.db
+frontend/dist/
+__pycache__/
+*.pyc
+.env
